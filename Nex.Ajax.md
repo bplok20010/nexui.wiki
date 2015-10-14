@@ -1,8 +1,8 @@
 ### Class: Nex.Ajax 
-###### module:Nex/Ajax
-###### extends: Nex.AbstractComponent
-###### xtype: ajax
-###### 依赖:Nex/util/SubmitForm
+- module: Nex/Ajax
+- extends: Nex.AbstractComponent
+- xtype: ajax
+- 依赖: Nex/util/SubmitForm
 ### configs 参数
 **注：Nex.Ajax主要是对$.ajax进行封装 所以参数基本和$.ajax一样 这里只对特殊或新增参数说明**
 
@@ -28,3 +28,35 @@
 |  onError | xhr, statusText, throw  |  请求失败后触发 |
 |  onComplete |  xhr, textStatus |  请求完成后触发 |
 | onAbort  | xhr, textStatus  |  主动取消请求 |
+
+### Methods API
+| Name  | Argument  | Description  |
+| :------------ | :------------ | :------------ |
+|static get| url, [data, func, dataType] | **用法**类似$.get |
+|static post| url, [data, func, dataType] | **用法**类似$.post |
+|static when| deferred, ... | **用法**类似$.when eg：`Nex.when(Nex.Ajax.create(),Nex.Ajax.create()).done(func)` |
+| getDeferred |  | 获取deferred对象 |
+| abort | func1, func2,... | 如果不带参数则取消当前请求,否则绑定onAbort |
+| success |func1, func2,... | 绑定onSuccess |
+| error | 同上| onError |
+| complete |  同上| onComplete |
+| done |  同上| onSuccess |
+| fail |  同上| onError |
+| always |  同上| onComplete |
+
+### examples 实例：
+```javascript
+require('Nex/Ajax', function(ajax){
+	ajax.create({
+		url : 'demo',
+		type : 'post',
+		dataType : 'json',
+		onAjaxStart : function(){  },
+		onSuccess : function(data){}
+	});
+});
+```
+xtype方式：
+```javascript
+Nex.Create('ajax', {});
+```
